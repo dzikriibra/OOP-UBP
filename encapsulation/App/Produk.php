@@ -5,18 +5,57 @@ namespace App;
 class Produk {
     public const PAJAK = 0.11;
 
-    public $kode;
-    public $nama;
-    public $harga;
-    public $stok;
+    private $kode;
+    private $nama;
+    private $harga;
+    private $stok;
 
     public function __construct($kode, $nama, $harga, $stok)
     {
         $this->kode = $kode;
         $this->nama = $nama;
-        $this->harga = $harga;
-        $this->stok = $stok;
+        $this->setHarga($harga);
+        $this->setStok($stok);
         echo "[INFO] Objek produk '{$this->nama}' berhasil dibuat.\n";
+    }
+
+    // --- GETTER & SETTER ---
+    public function getKode() {
+        return $this->kode;
+    }
+
+    public function getNama() {
+        return $this->nama;
+    }
+
+    public function setNama($nama) {
+        if (!empty(trim($nama))) {
+            $this->nama = $nama;
+        }
+    }
+
+    public function getHarga() {
+        return $this->harga;
+    }
+
+    public function setHarga($harga) {
+        if ($harga >= 0) {
+            $this->harga = $harga;
+        } else {
+            echo "[WARNING] Harga tidak boleh negatif!\n";
+        }
+    }
+
+    public function getStok() {
+        return $this->stok;
+    }
+
+    public function setStok($stok) {
+        if ($stok >= 0) {
+            $this->stok = $stok;
+        } else {
+            echo "[WARNING] Stok tidak boleh negatif!\n";
+        }
     }
 
     public function hitungTotalSetelahPajak() {
@@ -25,6 +64,7 @@ class Produk {
     }
 
     public function tampilkanInfo() {
+        echo "Kode: " . $this->kode . "\n";
         echo "Produk: " . $this->nama . "\n";
         echo "Harga: Rp" . number_format($this->harga, 0, ',', '.') . "\n";
         echo "Stok: " . $this->stok . "\n";

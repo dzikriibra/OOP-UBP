@@ -5,10 +5,10 @@ namespace App;
 class Produk {
     public const PAJAK = 0.11;
 
-    private $kode;
-    private $nama;
-    private $harga;
-    private $stok;
+    protected $kode;
+    protected $nama;
+    protected $harga;
+    protected $stok;
 
     public function __construct($kode, $nama, $harga, $stok)
     {
@@ -19,7 +19,6 @@ class Produk {
         echo "[INFO] Objek produk '{$this->nama}' berhasil dibuat.\n";
     }
 
-    // --- GETTER & SETTER ---
     public function getKode() {
         return $this->kode;
     }
